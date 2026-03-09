@@ -7,6 +7,27 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
+## Project setup (important)
+
+This project uses Filament. The Filament PHP packages are installed via Composer, but published frontend assets are machine-generated.
+
+### First-time setup
+
+```bash
+composer install
+npm install
+php artisan key:generate
+php artisan migrate --seed
+php artisan filament:assets
+npm run build
+```
+
+### Why Filament assets are in `.gitignore`
+
+- Paths like `public/css/filament`, `public/js/filament`, and `public/fonts/filament` are generated files.
+- They can be rebuilt on any machine with `php artisan filament:assets`.
+- Keeping them out of Git avoids noisy diffs and platform-specific generated changes.
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
