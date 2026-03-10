@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Brands\Schemas;
 
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\KeyValue;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
 
@@ -39,9 +40,10 @@ class BrandForm
                 ->maxLength(255),
             TextInput::make('email_from_name')
                 ->maxLength(255),
-            TextInput::make('theme_id')
-                ->numeric()
-                ->minValue(1),
+            Select::make('theme_id')
+                ->relationship('theme', 'name')
+                ->searchable()
+                ->preload(),
             KeyValue::make('design_config')
                 ->keyLabel('Setting')
                 ->valueLabel('Value')

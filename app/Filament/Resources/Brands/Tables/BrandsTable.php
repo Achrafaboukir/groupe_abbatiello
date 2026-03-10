@@ -27,6 +27,9 @@ class BrandsTable
                 TextColumn::make('tag')
                     ->searchable()
                     ->sortable(),
+                TextColumn::make('theme.name')
+                    ->label('Theme')
+                    ->sortable(),
                 TextColumn::make('email_from_address')
                     ->label('From email')
                     ->searchable(),
