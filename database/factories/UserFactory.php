@@ -29,8 +29,10 @@ class UserFactory extends Factory
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
-            'role' => fake()->jobTitle(),
+            'role' => fake()->randomElement(['admin', 'franchise', 'manager', 'employe']),
             'user_code' => fake()->unique()->bothify('USR-####'),
+            'is_active' => fake()->boolean(90),
+            'hired_at' => fake()->dateTimeBetween('-3 years', '-1 month')->format('Y-m-d'),
             'locale' => fake()->randomElement(['fr', 'en']),
             'remember_token' => Str::random(10),
         ];
