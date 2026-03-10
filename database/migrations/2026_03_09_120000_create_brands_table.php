@@ -23,6 +23,7 @@ return new class extends Migration
             $table->string('sms_phone_number')->nullable();
             $table->string('email_from_address')->nullable();
             $table->string('email_from_name')->nullable();
+            $table->softDeletes();
             $table->timestamps();
         });
     }

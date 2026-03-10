@@ -31,6 +31,7 @@ return new class extends Migration
             $table->string('project_type')->nullable();
             $table->date('start_date')->nullable();
             $table->date('expected_opening_date')->nullable();
+            $table->softDeletes();
             $table->timestamps();
         });
     }
