@@ -52,8 +52,14 @@ class UserForm
                 ->required(fn (string $operation): bool => $operation === 'create')
                 ->dehydrated(fn (?string $state): bool => filled($state))
                 ->helperText('Leave blank to keep current password on edit.'),
-            TextInput::make('role')
-                ->maxLength(120),
+            Select::make('role')
+                ->options([
+                    'admin' => 'Admin',
+                    'franchise' => 'Franchise',
+                    'manager' => 'Manager',
+                    'employe' => 'Employe',
+                ])
+                ->required(),
             TextInput::make('user_code')
                 ->unique(ignoreRecord: true)
                 ->maxLength(80),
@@ -68,13 +74,15 @@ class UserForm
                 ->default(true),
             Toggle::make('is_work_stoppage')
                 ->default(false),
-            DatePicker::make('hired_at'),
+            DatePicker::make('hired_at')
+                ->required(),
             DatePicker::make('terminated_at'),
             TextInput::make('termination_reason')
                 ->maxLength(255),
             DatePicker::make('work_stoppage_start_date'),
             DatePicker::make('work_stoppage_end_date'),
-            DatePicker::make('birth_date'),
+            DatePicker::make('birth_date')
+                ->label('Birth Date'),
         ]);
     }
 }

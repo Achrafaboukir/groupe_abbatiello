@@ -35,9 +35,15 @@ class StoreForm
                 ->maxLength(255),
             TextInput::make('franchise_number')
                 ->maxLength(100),
-            TextInput::make('project_type')
-                ->datalist(['New', 'Corporate', 'Takeover', 'Sale'])
-                ->maxLength(50),
+            Select::make('project_type')
+                ->options([
+                    'New' => 'New',
+                    'Corporate' => 'Corporate',
+                    'Takeover' => 'Takeover',
+                    'Sale' => 'Sale',
+                ])
+                ->searchable()
+                ->nullable(),
             TextInput::make('primary_color')
                 ->maxLength(30),
             TextInput::make('secondary_color')
