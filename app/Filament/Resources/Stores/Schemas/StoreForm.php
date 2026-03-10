@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Stores\Schemas;
 use App\Models\Brand;
 use App\Models\Store;
 use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -41,8 +42,11 @@ class StoreForm
                 ->maxLength(30),
             TextInput::make('secondary_color')
                 ->maxLength(30),
-            TextInput::make('logo')
-                ->maxLength(255),
+            FileUpload::make('logo')
+                ->image()
+                ->disk('public')
+                ->directory('stores/logos')
+                ->visibility('public'),
             TextInput::make('address')
                 ->maxLength(255),
             TextInput::make('city')
