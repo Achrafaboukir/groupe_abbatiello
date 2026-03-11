@@ -31,6 +31,7 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
+            ->brandLogo(asset('images/groupe_abbatiello_logo.png'))
             ->profile(EditProfile::class, isSimple: false)
             ->colors([
                 'primary' => Color::Amber,
