@@ -12,6 +12,7 @@ use Filament\Actions\RestoreBulkAction;
 use Filament\Actions\RestoreAction;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
 
@@ -38,6 +39,19 @@ class StoresTable
                     ->label('Active'),
             ])
             ->filters([
+                SelectFilter::make('brand_id')
+                    ->label('Brand')
+                    ->relationship('brand', 'name')
+                    ->searchable()
+                    ->preload(),
+                SelectFilter::make('project_type')
+                    ->label('Project type')
+                    ->options([
+                        'New' => 'New',
+                        'Corporate' => 'Corporate',
+                        'Takeover' => 'Takeover',
+                        'Sale' => 'Sale',
+                    ]),
                 TrashedFilter::make(),
             ])
             ->recordActions([

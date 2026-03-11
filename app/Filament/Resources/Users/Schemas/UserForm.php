@@ -24,7 +24,7 @@ class UserForm
                 ->live()
                 // Reset store whenever brand changes to avoid invalid combinations.
                 ->afterStateUpdated(fn (Set $set) => $set('store_id', null))
-                ->nullable(),
+                ->required(),
             Select::make('store_id')
                 ->label('Store')
                 ->options(fn (Get $get): array => Store::query()
@@ -34,7 +34,7 @@ class UserForm
                     ->all())
                 ->searchable()
                 ->disabled(fn (Get $get): bool => blank($get('brand_id')))
-                ->nullable(),
+                ->required(),
             TextInput::make('first_name')
                 ->required()
                 ->maxLength(100),
