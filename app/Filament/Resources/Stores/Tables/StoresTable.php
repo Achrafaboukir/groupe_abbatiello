@@ -10,6 +10,7 @@ use Filament\Actions\ForceDeleteBulkAction;
 use Filament\Actions\ForceDeleteAction;
 use Filament\Actions\RestoreBulkAction;
 use Filament\Actions\RestoreAction;
+use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
@@ -27,6 +28,9 @@ class StoresTable
                     ->label(__('app.fields.brand'))
                     ->sortable()
                     ->searchable(),
+                ImageColumn::make('logo')
+                    ->label(__('app.fields.store_logo'))
+                    ->square(),
                 TextColumn::make('name')
                     ->label(__('app.fields.name'))
                     ->sortable()

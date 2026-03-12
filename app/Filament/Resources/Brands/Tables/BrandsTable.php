@@ -10,6 +10,7 @@ use Filament\Actions\ForceDeleteBulkAction;
 use Filament\Actions\ForceDeleteAction;
 use Filament\Actions\RestoreBulkAction;
 use Filament\Actions\RestoreAction;
+use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Columns\TextColumn;
@@ -22,6 +23,9 @@ class BrandsTable
         return $table
             ->recordTitleAttribute('name')
             ->columns([
+                ImageColumn::make('logo')
+                    ->label(__('app.fields.brand_logo'))
+                    ->square(),
                 TextColumn::make('name')
                     ->label(__('app.fields.name'))
                     ->searchable()

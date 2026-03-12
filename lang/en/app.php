@@ -35,6 +35,8 @@ return [
         'name' => 'Name',
         'tag' => 'Tag',
         'logo' => 'Logo',
+        'brand_logo' => 'Brand logo',
+        'store_logo' => 'Store logo',
         'favicon' => 'Favicon',
         'sms_phone_number' => 'SMS phone number',
         'email_from_address' => 'From email',

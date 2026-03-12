@@ -35,6 +35,8 @@ return [
         'name' => 'Nom',
         'tag' => 'Code',
         'logo' => 'Logo',
+        'brand_logo' => 'Logo marque',
+        'store_logo' => 'Logo restaurant',
         'favicon' => 'Favicon',
         'sms_phone_number' => 'Téléphone SMS',
         'email_from_address' => 'Email expéditeur',
