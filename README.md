@@ -1,80 +1,140 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Groupe Abbatiello - Franchise Admin
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Laravel 12 + Filament 5 admin application for managing franchise data:
+- Brands
+- Stores (restaurants)
+- Users
+- Themes
 
-## Project setup (important)
+The admin panel is available at `/admin`.
 
-This project uses Filament. The Filament PHP packages are installed via Composer, but published frontend assets are machine-generated.
+## Features
 
-### First-time setup
+- Multi-language UI (French / English)
+- Language switch from the profile menu
+- Theme management
+- Dashboard widgets (stats, recent users/stores, project chart)
+- Soft deletes on key entities
+
+## Tech Stack
+
+- PHP 8.4
+- Laravel 12
+- Filament 5.3
+- MySQL (recommended for local XAMPP setup)
+- Vite / Node.js for frontend assets
+
+## Prerequisites
+
+- PHP 8.4+
+- Composer
+- Node.js + npm
+- MySQL (or MariaDB)
+
+## Local Setup
+
+### 1) Clone and install dependencies
 
 ```bash
 composer install
 npm install
+```
+
+### 2) Create environment file
+
+```bash
+copy .env.example .env
+```
+
+### 3) Create database
+
+Create a MySQL database:
+
+```sql
+CREATE DATABASE groupe_abbatiello CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+
+### 4) Configure `.env`
+
+Set database values in `.env`:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=groupe_abbatiello
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+### 5) Generate app key, migrate, and seed
+
+```bash
 php artisan key:generate
 php artisan migrate --seed
+```
+
+### 6) Build Filament and frontend assets
+
+```bash
 php artisan filament:assets
 npm run build
 ```
 
-### Why Filament assets are in `.gitignore`
+## Run the Project
 
-- Paths like `public/css/filament`, `public/js/filament`, and `public/fonts/filament` are generated files.
-- They can be rebuilt on any machine with `php artisan filament:assets`.
-- Keeping them out of Git avoids noisy diffs and platform-specific generated changes.
+### Option A: simple run
 
-## About Laravel
+```bash
+php artisan serve
+```
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Open: `http://127.0.0.1:8000` (redirects to `/admin`).
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Option B: full dev workflow (recommended)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+```bash
+composer run dev
+```
 
-## Learning Laravel
+This starts server, queue listener, logs, and Vite dev server together.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Default Admin Account (seeded)
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+After `php artisan migrate --seed`:
 
-## Laravel Sponsors
+- Email: `admin@example.com`
+- Password: `password`
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Localization
 
-### Premium Partners
+- Supported locales: `fr`, `en`
+- Locale is persisted per user and in session
+- Switch endpoint: `/locale/{locale}`
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## Tests
 
-## Contributing
+Run all tests:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+php artisan test
+```
 
-## Code of Conduct
+Run only feature example test:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+php artisan test tests/Feature/ExampleTest.php
+```
 
-## Security Vulnerabilities
+## Useful Commands
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+php artisan optimize:clear
+php artisan route:list
+php artisan route:list --name=locale.switch
+```
 
-## License
+## Notes
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- Filament generated assets are machine-generated and can be rebuilt with `php artisan filament:assets`.
+- If logos or styles look outdated after pulling changes, rebuild assets and clear cache.
