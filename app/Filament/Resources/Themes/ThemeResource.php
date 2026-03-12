@@ -15,6 +15,7 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use UnitEnum;
 
 class ThemeResource extends Resource
 {
@@ -23,6 +24,26 @@ class ThemeResource extends Resource
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     protected static ?string $recordTitleAttribute = 'name';
+
+    public static function getNavigationGroup(): string|UnitEnum|null
+    {
+        return __('app.navigation.franchise');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('app.resources.theme.plural');
+    }
+
+    public static function getModelLabel(): string
+    {
+        return __('app.resources.theme.singular');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('app.resources.theme.plural');
+    }
 
     public static function form(Schema $schema): Schema
     {

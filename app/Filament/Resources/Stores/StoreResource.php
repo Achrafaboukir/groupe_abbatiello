@@ -23,9 +23,27 @@ class StoreResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedMapPin;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Franchise';
-
     protected static ?int $navigationSort = 2;
+
+    public static function getNavigationGroup(): string|UnitEnum|null
+    {
+        return __('app.navigation.franchise');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('app.resources.store.plural');
+    }
+
+    public static function getModelLabel(): string
+    {
+        return __('app.resources.store.singular');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('app.resources.store.plural');
+    }
 
     public static function form(Schema $schema): Schema
     {

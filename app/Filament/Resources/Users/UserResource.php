@@ -23,9 +23,27 @@ class UserResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedUsers;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Franchise';
-
     protected static ?int $navigationSort = 3;
+
+    public static function getNavigationGroup(): string|UnitEnum|null
+    {
+        return __('app.navigation.franchise');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('app.resources.user.plural');
+    }
+
+    public static function getModelLabel(): string
+    {
+        return __('app.resources.user.singular');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('app.resources.user.plural');
+    }
 
     public static function form(Schema $schema): Schema
     {

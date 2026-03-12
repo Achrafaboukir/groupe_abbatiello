@@ -23,24 +23,35 @@ class UsersTable
             ->recordTitleAttribute('first_name')
             ->columns([
                 TextColumn::make('first_name')
+                    ->label(__('app.fields.first_name'))
                     ->sortable()
                     ->searchable(),
                 TextColumn::make('last_name')
+                    ->label(__('app.fields.last_name'))
                     ->sortable()
                     ->searchable(),
                 TextColumn::make('email')
+                    ->label(__('app.fields.email'))
                     ->searchable(),
                 TextColumn::make('brand.name')
-                    ->label('Brand')
+                    ->label(__('app.fields.brand'))
                     ->toggleable(),
                 TextColumn::make('store.name')
-                    ->label('Store')
+                    ->label(__('app.fields.store'))
                     ->toggleable(),
                 TextColumn::make('role')
+                    ->label(__('app.fields.role'))
+                    ->formatStateUsing(fn (?string $state): string => match ($state) {
+                        'admin' => __('app.roles.admin'),
+                        'franchise' => __('app.roles.franchise'),
+                        'manager' => __('app.roles.manager'),
+                        'employe' => __('app.roles.employe'),
+                        default => (string) $state,
+                    })
                     ->toggleable(),
                 IconColumn::make('is_active')
                     ->boolean()
-                    ->label('Active'),
+                    ->label(__('app.fields.is_active')),
             ])
             ->filters([
                 TrashedFilter::make(),

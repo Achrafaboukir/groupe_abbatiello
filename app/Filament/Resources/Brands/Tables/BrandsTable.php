@@ -23,24 +23,27 @@ class BrandsTable
             ->recordTitleAttribute('name')
             ->columns([
                 TextColumn::make('name')
+                    ->label(__('app.fields.name'))
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('tag')
+                    ->label(__('app.fields.tag'))
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('theme.name')
-                    ->label('Theme')
+                    ->label(__('app.fields.theme'))
                     ->sortable(),
                 TextColumn::make('email_from_address')
-                    ->label('From email')
+                    ->label(__('app.fields.email_from_address'))
                     ->searchable(),
                 TextColumn::make('updated_at')
+                    ->label(__('app.fields.updated_at'))
                     ->dateTime()
                     ->sortable(),
             ])
             ->filters([
                 SelectFilter::make('theme_id')
-                    ->label('Theme')
+                    ->label(__('app.fields.theme'))
                     ->relationship('theme', 'name')
                     ->searchable()
                     ->preload(),

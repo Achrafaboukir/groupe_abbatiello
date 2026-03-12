@@ -10,9 +10,12 @@ use Filament\Widgets\StatsOverviewWidget\Stat;
 
 class FranchiseOverviewStats extends StatsOverviewWidget
 {
-    protected ?string $heading = 'Franchise Overview';
-
     protected int | string | array $columnSpan = 'full';
+
+    protected function getHeading(): ?string
+    {
+        return __('app.widgets.franchise_overview.heading');
+    }
 
     protected function getStats(): array
     {
@@ -31,19 +34,25 @@ class FranchiseOverviewStats extends StatsOverviewWidget
             : 0;
 
         return [
-            Stat::make('Brands', number_format($brandsCount))
-                ->description('Total brands managed in the network')
+            Stat::make(__('app.widgets.franchise_overview.brands'), number_format($brandsCount))
+                ->description(__('app.widgets.franchise_overview.total_brands_managed'))
                 ->color('warning')
                 ->icon('heroicon-o-building-storefront'),
 
-            Stat::make('Stores', number_format($storesCount))
-                ->description("{$activeStoresCount} active ({$activeStoresRate}%)")
+            Stat::make(__('app.widgets.franchise_overview.stores'), number_format($storesCount))
+                ->description(__('app.widgets.franchise_overview.active_ratio', [
+                    'count' => $activeStoresCount,
+                    'rate' => $activeStoresRate,
+                ]))
                 ->descriptionIcon('heroicon-m-arrow-trending-up')
                 ->color('success')
                 ->icon('heroicon-o-map-pin'),
 
-            Stat::make('Users', number_format($usersCount))
-                ->description("{$activeUsersCount} active ({$activeUsersRate}%)")
+            Stat::make(__('app.widgets.franchise_overview.users'), number_format($usersCount))
+                ->description(__('app.widgets.franchise_overview.active_ratio', [
+                    'count' => $activeUsersCount,
+                    'rate' => $activeUsersRate,
+                ]))
                 ->descriptionIcon('heroicon-m-arrow-trending-up')
                 ->color('info')
                 ->icon('heroicon-o-users'),

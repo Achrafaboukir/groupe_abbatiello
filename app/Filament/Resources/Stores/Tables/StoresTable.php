@@ -24,33 +24,43 @@ class StoresTable
             ->recordTitleAttribute('name')
             ->columns([
                 TextColumn::make('brand.name')
-                    ->label('Brand')
+                    ->label(__('app.fields.brand'))
                     ->sortable()
                     ->searchable(),
                 TextColumn::make('name')
+                    ->label(__('app.fields.name'))
                     ->sortable()
                     ->searchable(),
                 TextColumn::make('slug')
+                    ->label(__('app.fields.slug'))
                     ->searchable(),
                 TextColumn::make('project_type')
+                    ->label(__('app.fields.project_type'))
+                    ->formatStateUsing(fn (?string $state): string => match ($state) {
+                        'New' => __('app.project_types.new'),
+                        'Corporate' => __('app.project_types.corporate'),
+                        'Takeover' => __('app.project_types.takeover'),
+                        'Sale' => __('app.project_types.sale'),
+                        default => __('app.project_types.unspecified'),
+                    })
                     ->badge(),
                 IconColumn::make('is_active')
                     ->boolean()
-                    ->label('Active'),
+                    ->label(__('app.fields.is_active')),
             ])
             ->filters([
                 SelectFilter::make('brand_id')
-                    ->label('Brand')
+                    ->label(__('app.fields.brand'))
                     ->relationship('brand', 'name')
                     ->searchable()
                     ->preload(),
                 SelectFilter::make('project_type')
-                    ->label('Project type')
+                    ->label(__('app.fields.project_type'))
                     ->options([
-                        'New' => 'New',
-                        'Corporate' => 'Corporate',
-                        'Takeover' => 'Takeover',
-                        'Sale' => 'Sale',
+                        'New' => __('app.project_types.new'),
+                        'Corporate' => __('app.project_types.corporate'),
+                        'Takeover' => __('app.project_types.takeover'),
+                        'Sale' => __('app.project_types.sale'),
                     ]),
                 TrashedFilter::make(),
             ])

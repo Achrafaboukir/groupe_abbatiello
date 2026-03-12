@@ -7,14 +7,20 @@ use Filament\Widgets\ChartWidget;
 
 class StoreProjectTypeChart extends ChartWidget
 {
-    protected ?string $heading = 'Store Projects by Type';
-
-    protected ?string $description = 'Distribution of store projects across the franchise network.';
-
     protected int | string | array $columnSpan = [
         'default' => 'full',
         'xl' => 2,
     ];
+
+    public function getHeading(): string
+    {
+        return __('app.widgets.store_project_type.heading');
+    }
+
+    public function getDescription(): ?string
+    {
+        return __('app.widgets.store_project_type.description');
+    }
 
     protected function getType(): string
     {
@@ -32,10 +38,19 @@ class StoreProjectTypeChart extends ChartWidget
 
         return [
             'datasets' => [[
-                'label' => 'Stores',
+                'label' => __('app.widgets.store_project_type.stores_dataset'),
                 'data' => $rows->pluck('total')->all(),
             ]],
-            'labels' => $rows->pluck('project_type')->all(),
+            'labels' => $rows
+                ->pluck('project_type')
+                ->map(fn (?string $state): string => match ($state) {
+                    'New' => __('app.project_types.new'),
+                    'Corporate' => __('app.project_types.corporate'),
+                    'Takeover' => __('app.project_types.takeover'),
+                    'Sale' => __('app.project_types.sale'),
+                    default => __('app.project_types.unspecified'),
+                })
+                ->all(),
         ];
     }
 }

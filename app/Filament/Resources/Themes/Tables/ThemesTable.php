@@ -22,16 +22,20 @@ class ThemesTable
             ->recordTitleAttribute('name')
             ->columns([
                 TextColumn::make('name')
+                    ->label(__('app.fields.name'))
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('font_family')
-                    ->label('Font family')
+                    ->label(__('app.fields.font_family'))
                     ->searchable(),
                 TextColumn::make('background_color')
+                    ->label(__('app.fields.background_color'))
                     ->searchable(),
                 TextColumn::make('text_color')
+                    ->label(__('app.fields.text_color'))
                     ->searchable(),
                 TextColumn::make('updated_at')
+                    ->label(__('app.fields.updated_at'))
                     ->dateTime()
                     ->sortable(),
             ])

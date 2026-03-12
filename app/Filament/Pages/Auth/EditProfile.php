@@ -14,20 +14,20 @@ class EditProfile extends BaseEditProfile
         return $schema
             ->components([
                 TextInput::make('first_name')
-                    ->label('First name')
+                    ->label(__('app.fields.first_name'))
                     ->required()
                     ->maxLength(100)
                     ->autofocus(),
                 TextInput::make('last_name')
-                    ->label('Last name')
+                    ->label(__('app.fields.last_name'))
                     ->required()
                     ->maxLength(100),
                 $this->getEmailFormComponent(),
                 Select::make('locale')
-                    ->label('Language')
+                    ->label(__('app.fields.language'))
                     ->options([
-                        'fr' => 'French',
-                        'en' => 'English',
+                        'fr' => __('app.language.french'),
+                        'en' => __('app.language.english'),
                     ])
                     ->required(),
                 $this->getPasswordFormComponent(),
